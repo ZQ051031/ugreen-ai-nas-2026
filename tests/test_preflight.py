@@ -201,10 +201,19 @@ class PackageTests(unittest.TestCase):
         kit = Path(os.environ.get("UGOS_SKILL_KIT", REPO.parent / "ugreen-kit" / "uliya-skill-kit"))
         checker = kit / "scripts" / "check-skill.mjs"
         self.assertTrue(checker.is_file(), "Download the official kit and set UGOS_SKILL_KIT")
-        check = subprocess.run([node, str(checker), str(SKILL)], capture_output=True, text=True)
-        self.assertEqual(check.returncode, 0, check.stdout + check.stderr)
-        result = json.loads(check.stdout)
-        self.assertIn(result["status"], ("static-pass", "static-pass-needs-target-validation"))
+        with tempfile.TemporaryDirectory() as temp:
+            with ZipFile(REPO / "media-handoff-preflight.zip") as archive:
+                archive.extractall(temp)
+            results = []
+            for target in (SKILL, Path(temp) / SKILL.name):
+                with self.subTest(target=target):
+                    check = subprocess.run([node, str(checker), str(target)],
+                                           capture_output=True, text=True)
+                    self.assertEqual(check.returncode, 0, check.stdout + check.stderr)
+                    result = json.loads(check.stdout)
+                    self.assertIn(result["status"], ("static-pass", "static-pass-needs-target-validation"))
+                    results.append(result)
+            self.assertEqual(results[0], results[1])
 
     def test_report_format_is_shared_by_skill_readme_and_cli(self):
         def contract(path):

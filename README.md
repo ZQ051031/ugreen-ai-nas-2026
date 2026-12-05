@@ -8,19 +8,23 @@ Before an editing handoff, counts or sizes alone can miss same-size corruption, 
 
 **为什么选此赛道？ / Why this track?** 智能管理关注摄影、视频素材及归档。交付核对解决明确的制作问题，比通用去重多了跨目录意图、精确路径配对、双侧证据与扫描边界。无需购买服务或在 NAS 上为 Skill 安装额外依赖。 / This track covers photo and video asset management. Handoff preflight addresses a specific production risk, with cross-tree intent, exact paths, two-sided evidence, and coverage boundaries rather than generic deduplication. No paid services or added NAS dependencies.
 
+**为什么在 NAS 上运行？ / Why run on the NAS?** 原始素材与交付副本保留在现有共享目录中，用 NAS 的读取权限、目录查找与哈希核对；无需另行上传素材或调用第三方云端 API。报告含路径与摘要，分享前请脱敏；UGOS/Uliya 自身的数据处理取决于设备配置。 / Keep originals and delivery copies in their existing shares. The Skill uses NAS file access, search and hashing; it does not ask you to upload footage elsewhere or call a third-party cloud API. Reports contain paths and digests: redact them before sharing. UGOS/Uliya's own data processing depends on device configuration.
+
 ## 安装和运行｜Install and run
 
 ### UGOS / Uliya
 
 1. 使用支持 Uliya 及完整 `kimage-planb` 配置的 UGREEN NAS，确认当前账号可以读取两个不重叠的目录。 / Use a compatible UGREEN NAS with Uliya's full `kimage-planb` profile and read access to both disjoint directories.
-2. 在 [SkillHub 发布页](https://skills.ugreen.com/skill-hub/publish) 上传 [安装 ZIP](media-handoff-preflight.zip) 或 `skill/media-handoff-preflight/`，按提示确认资料。有比赛专用入口时，使用同一 ZIP 按现场说明安装。 / Upload the ZIP or Skill folder at SkillHub and follow the publishing prompts. If the competition provides a separate install workflow, use the same ZIP there.
-3. 已发布并可安装后，按 [SkillHub 安装指南](https://skills.ugreen.com/us/skill-hub/helper) 从技能详情页复制安装令牌，在匹配的 Uliya 对话中按提示安装；若提供兼容的一键安装，也可使用。 / Once the Skill is available, copy its install token from the detail page and send it in the compatible Uliya chat; use compatible one-click install if offered.
+2. 用绿联账号登录 [SkillHub 发布页](https://skills.ugreen.com/skill-hub/publish)，选择 ZIP 或文件夹，上传 [安装 ZIP](media-handoff-preflight.zip) 或 `skill/media-handoff-preflight/`。核对名称、Skill 编码及说明，提交审核；在「我的技能」查看进度。有比赛专用入口时，按现场说明使用同一 ZIP。 / Sign in with a UGREEN account, choose ZIP or folder, and upload the linked ZIP or Skill folder. Confirm the name, Skill code and details, submit for review, and track it in “My Skills.” Follow a competition-specific workflow if one is provided.
+3. 审核通过并可安装后，按 [SkillHub 安装指南](https://skills.ugreen.com/us/skill-hub/helper) 在技能详情页的「安装方式」复制令牌，粘贴并发送至页面指定的 Uliya 对话。按提示完成安装；如提供兼容的一键安装，也可使用。 / After approval, copy the token under “Installation method” on the detail page. Paste and send it in the specified Uliya chat and follow the prompts. Use compatible one-click installation if offered.
 4. 将括号内容换成实际 NAS 路径。 / Replace the brackets with the actual NAS paths:
    - 「交片前核对原始素材和交付目录：源目录是【实际源目录】，交付目录是【实际交付目录】。给我媒体交付完整性报告，不改动、不保存任何文件。」
    - “Check the media handoff from [actual source folder] to [actual delivery folder]. Show the integrity report without changing or saving any files.”
 5. 默认在会话显示 Markdown；可明确请求 JSON。只有明确要求保存且给出两树之外的授权目标时，才可遵守平台审批另存新的 Markdown 报告。 / Markdown is shown in chat by default; request JSON if needed. Only an explicit request with an authorized destination outside both trees can trigger saving one new Markdown report, subject to platform approval.
 
 ZIP 只含 `SKILL.md`。Uliya 委托文件专家查找、读取属性和哈希；以下 CLI 不由 Skill 调用。尚未验证上架、安装或 Uliya 真机执行。 / The ZIP contains only `SKILL.md`. Uliya delegates listing, stat and hashing to its file expert. The reference CLI is independent. Publication, installation, and on-device execution have not been verified.
+
+先用小型真实项目验证权限和触发，目录不存在或无法读取时检查路径和权限；如平台截断或达到文件数、字节数或处理时间限制，结果为不完整，不把未扫描路径标为缺失。官方清单未保证各固件的符号链接处理或扫描上限；无法确认链接安全时不继续读取。 / Start with a small real project. Check paths and permissions if a root cannot be opened. Platform truncation or a file, byte or time limit means incomplete, never proof that an unscanned path is absent. The published catalog does not guarantee symlink handling or scan limits across firmware versions; stop affected reads if link safety cannot be confirmed.
 
 ### Linux NAS shell / 本地参考版
 
@@ -84,4 +88,4 @@ bash demo/demo.sh
 4. 计时大文件和多文件，记录字节数、文件数、时间及限制；核对默认无写入，另行验证授权位置的报告保存和审批。 / Time large assets and a high file-count project; log bytes, file count, elapsed time and limits. Verify default no-write behavior and separately validate any approved save outside both trees.
 5. 按 [真机分镜 / storyboard](demo/DEMO_SCRIPT.md) 录制真实操作，保留脱敏证据；[官方日程](https://hackathon.ugnas.com/#ug-dates) 决赛提交截止 12 月 18 日。 / Record actual behavior using the storyboard and retain redacted evidence. The [official final deadline](https://hackathon.ugnas.com/#ug-dates) is Dec 18.
 
-初赛前由参赛者完成报名，填写 [开发规划](DEVELOPMENT_PLAN.md)、录制视频、审核并签署 [原创声明](ORIGINALITY.md)，于 12 月 7 日截止前提交。 / By Dec 7 the entrant must register, enter the [development plan](DEVELOPMENT_PLAN.md), record the video, review and sign the [originality statement](ORIGINALITY.md), and submit the preliminary materials.
+初赛截止 **2026 年 12 月 7 日**。参赛者须完成报名并站内填写 [开发规划](DEVELOPMENT_PLAN.md)，按 [官方日程](https://hackathon.ugnas.com/#ug-dates) 提交 Skill 安装 ZIP、本 README、另行录制的演示视频及经审核签署的 [原创声明](ORIGINALITY.md)。 / By **Dec 7, 2026**, register and enter the [development plan](DEVELOPMENT_PLAN.md) on the site. Submit the Skill ZIP, this README, the separately recorded demo video, and the reviewed, signed [originality statement](ORIGINALITY.md), as listed on the [official schedule](https://hackathon.ugnas.com/#ug-dates).

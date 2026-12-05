@@ -10,6 +10,6 @@ I declare, after personal review, that the handoff workflow, report rules, refer
 
 请参赛者核实文字后按报名系统要求签署。本文件未签署。 / Review and sign as the application system requires. This draft is unsigned.
 
-- 参赛者姓名 / Entrant name: ____________________
+- 参赛账号 / Entrant account: ZQ051031
 - 签名 / Signature: ____________________
 - 日期 / Date: ____________________
